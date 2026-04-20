@@ -65,8 +65,7 @@ public class ProducerAnalyticsService {
         analytics.setInactiveProducers(findInactiveProducers(allProducers, allProducts));
         analytics.setProducerSegments(analyzeProducerSegments(allProducers, allProducts));
 
-        sendReactivationEmails(analytics.getInactiveProducers());
-        sendReactivationEmailsPerProduct(analytics.getInactiveProducers(), allProducts);
+        sendReactivationEmails(analytics.getInactiveProducers(), allProducts);
         logDetailedAnalytics(allProducers, allProducts);
 
         reportCache.put("latest_report", analytics);
@@ -208,19 +207,7 @@ public class ProducerAnalyticsService {
         }
     }
 
-    private void sendReactivationEmails(List<ProducerSummary> inactiveProducers) {
-        for (ProducerSummary producer : inactiveProducers) {
-            try {
-                emailService.sendReactivationEmail(producer.getProducerId(), producer.getProducerName());
-                Thread.sleep(100);
-            } catch (Exception e) {
-                System.err.println("Failed to send email to producer: " + producer.getProducerId());
-            }
-        }
-    }
-
-    private void sendReactivationEmailsPerProduct(List<ProducerSummary> inactiveProducers,
-                                                   List<Product> allProducts) {
+    private void sendReactivationEmails(List<ProducerSummary> inactiveProducers, List<Product> allProducts) {
         List<Long> inactiveProducerIds = new ArrayList<>();
         for (ProducerSummary ps : inactiveProducers) {
             inactiveProducerIds.add(ps.getProducerId());
