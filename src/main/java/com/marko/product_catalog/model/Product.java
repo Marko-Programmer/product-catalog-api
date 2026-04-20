@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -37,4 +38,7 @@ public class Product {
     )
     @Builder.Default
     private List<ProductAttribute> attributes = new ArrayList<>();
+
+    @Column(name = "created_at")
+    private Date createdAt;
 }
