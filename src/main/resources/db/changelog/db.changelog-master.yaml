@@ -112,3 +112,20 @@ databaseChangeLog:
               - column:
                   name: name
                   value: Apple
+
+  - changeSet:
+      id: 5
+      author: marko
+      changes:
+        - addColumn:
+            tableName: producer
+            columns:
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+        - addColumn:
+            tableName: product
+            columns:
+              - column:
+                  name: created_at
+                  type: TIMESTAMP

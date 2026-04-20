@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -24,4 +25,7 @@ public class Producer {
     @OneToMany(mappedBy = "producer", cascade = CascadeType.ALL)
     @Builder.Default
     private List<Product> products = new ArrayList<>();
+
+    @Column(name = "created_at")
+    private Date createdAt;
 }
